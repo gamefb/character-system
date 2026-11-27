@@ -1,0 +1,8 @@
+class_name Status
+extends Resource
+
+@export var status_name: StringName
+@export var display_name: String
+@export var duration: float = 10
+@export var modifiers: Array[StatModifier]
+# TODO: add stacks
