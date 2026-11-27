@@ -31,7 +31,9 @@ func allocate_points(stat_name: StringName) -> bool:
 	var stat := stats_manager.get_stat(stat_name)
 	if not stat or not stat.can_upgrade:
 		return false
-	stat._add_stat_point()
+	var stat_leveled := stat._add_stat_point()
+	if not stat_leveled:
+		return false
 	available_stat_points -= 1
 	stat.value_changed.emit(stat.value)
 	return true

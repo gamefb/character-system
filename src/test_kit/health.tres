@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Pool" format=3 uid="uid://cyykhwkh42keb"]
+
+[ext_resource type="Script" uid="uid://2xs3gttw3tkh" path="res://src/core/stats/pool.gd" id="1_ef4v1"]
+
+[resource]
+script = ExtResource("1_ef4v1")
+stat_name = &"health"
+display_name = "Health"
+base_value = 100.0
+value_per_upgrade = 100.0
+metadata/_custom_type_script = "uid://2xs3gttw3tkh"
