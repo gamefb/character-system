@@ -1,0 +1,17 @@
+res://src/core/stats/pool.gd
+res://src/core/stats/stat_manager.gd
+res://src/core/logical/new_script.gd
+res://src/core/effects/effect.gd
+res://src/core/logical/condition.gd
+res://src/core/conditions/condition.gd
+res://src/test_kit/resources/walk_speed.tres
+res://src/test_kit/test_level/player.tscn
+res://src/test_kit/test_level/test_level.tscn
+res://src/test_kit/test_level/test_player_stats.tres
+res://src/test_kit/resources/attack_strength.tres
+res://src/test_kit/test_level/test_player.gd
+res://src/test_kit/resources/walk_speed_boost.tres
+res://src/test_kit/test_level/label.gd
+res://src/core/stats/stat.gd
+res://src/core/statuses/status_manager.gd
+res://src/test_kit/test_level/status_haste.tres

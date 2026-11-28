@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://c86g4su782jq"]
+
+[ext_resource type="PackedScene" uid="uid://bxehupbnel04q" path="res://src/test_kit/test_level/player.tscn" id="1_5ecbi"]
+[ext_resource type="Script" uid="uid://cg2i67el6vd5" path="res://src/test_kit/test_level/label.gd" id="2_u1pa3"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_cwby3"]
+size = Vector2(30, 30)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kndgf"]
+size = Vector3(30, 0.5, 30)
+
+[node name="TestLevel" type="Node3D" unique_id=908501873]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1803715993]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=242160252]
+mesh = SubResource("PlaneMesh_cwby3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=209062178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_kndgf")
+
+[node name="Player" parent="." unique_id=2055338919 instance=ExtResource("1_5ecbi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7825804, 0.74999905, 4.1456776)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2111227236]
+transform = Transform3D(0.70710677, -0.29098457, 0.6444594, 0, 0.9114033, 0.41151434, -0.70710677, -0.29098457, 0.6444594, 15, 15, 15)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1527808071]
+transform = Transform3D(1, 0, 0, 0, 0.4199858, 0.90753067, 0, -0.90753067, 0.4199858, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Label" type="Label" parent="." unique_id=261834902 node_paths=PackedStringArray("player")]
+offset_right = 40.0
+offset_bottom = 23.0
+script = ExtResource("2_u1pa3")
+player = NodePath("../Player")

@@ -20,7 +20,7 @@ func get_stat_value(stat_name: StringName) -> float:
 	return stat.value if stat else 0.0
 
 func add_stat(stat: Stat) -> void:
-	stats[stat.stat_name] = stat
+	stats[stat.stat_name] = stat # FIXME: THIS MIGHT CAUSE SHARED DATA
 	# Connect to stat base value updates
 	# and broadcast that a stat has changed
 	stat.value_changed.connect(func(val):

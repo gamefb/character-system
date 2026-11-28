@@ -23,7 +23,8 @@ func _calculate() -> float:
 	var percent_bonus: float = 0.0
 	# Loop through modifiers to get new value
 	for mod in modifiers:
-		match mod.Type:
+		print(mod.value)
+		match mod.type:
 			StatModifier.Type.FLAT:
 				flat_bonus += mod.value
 			StatModifier.Type.PERCENT:

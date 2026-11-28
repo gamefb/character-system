@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Stat" format=3 uid="uid://c6adj8lynfjxb"]
+
+[ext_resource type="Script" uid="uid://rpnnwyg3w002" path="res://src/core/stats/stat.gd" id="1_wjutj"]
+
+[resource]
+script = ExtResource("1_wjutj")
+stat_name = &"walk_speed"
+display_name = "Walk Speed"
+base_value = 5.0
+max_upgrades = 5
+value_per_upgrade = 1.0
+metadata/_custom_type_script = "uid://rpnnwyg3w002"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StatPreset" format=3 uid="uid://dkosov2h52xwa"]
+
+[ext_resource type="Script" uid="uid://b643xqehbbqcd" path="res://src/core/stats/stat_preset.gd" id="1_83r2k"]
+[ext_resource type="Script" uid="uid://rpnnwyg3w002" path="res://src/core/stats/stat.gd" id="2_r6mog"]
+[ext_resource type="Resource" uid="uid://c6adj8lynfjxb" path="res://src/test_kit/resources/walk_speed.tres" id="3_126ak"]
+[ext_resource type="Resource" uid="uid://cyykhwkh42keb" path="res://src/test_kit/resources/health.tres" id="4_ix4nm"]
+
+[resource]
+script = ExtResource("1_83r2k")
+stats = Array[ExtResource("2_r6mog")]([ExtResource("3_126ak"), ExtResource("4_ix4nm")])
+metadata/_custom_type_script = "uid://b643xqehbbqcd"

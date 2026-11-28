@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bxehupbnel04q"]
+
+[ext_resource type="Script" uid="uid://b5c8brf50kuqu" path="res://src/test_kit/test_level/test_player.gd" id="1_3im7q"]
+[ext_resource type="Resource" uid="uid://wig6hocjogbe" path="res://src/test_kit/test_level/status_haste.tres" id="2_om28m"]
+[ext_resource type="Script" uid="uid://ceupr6i48s8to" path="res://src/core/stats/stat_manager.gd" id="2_pymhu"]
+[ext_resource type="Resource" uid="uid://dkosov2h52xwa" path="res://src/test_kit/test_level/test_player_stats.tres" id="3_3ad5o"]
+[ext_resource type="Script" uid="uid://c5joo1roaiaon" path="res://src/core/statuses/status_manager.gd" id="5_om28m"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_77o4o"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5ecbi"]
+
+[node name="Player" type="CharacterBody3D" unique_id=2055338919 node_paths=PackedStringArray("stat_manager", "status_manager")]
+script = ExtResource("1_3im7q")
+haste = ExtResource("2_om28m")
+stat_manager = NodePath("StatManager")
+status_manager = NodePath("StatusManager")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1784208274]
+mesh = SubResource("CapsuleMesh_77o4o")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=235080230]
+shape = SubResource("CapsuleShape3D_5ecbi")
+
+[node name="StatManager" type="Node" parent="." unique_id=569642322]
+script = ExtResource("2_pymhu")
+stat_preset = ExtResource("3_3ad5o")
+metadata/_custom_type_script = "uid://ceupr6i48s8to"
+
+[node name="StatusManager" type="Node" parent="." unique_id=793144219 node_paths=PackedStringArray("stat_manager", "status_manager")]
+script = ExtResource("5_om28m")
+stat_manager = NodePath("../StatManager")
+status_manager = NodePath(".")
+metadata/_custom_type_script = "uid://c5joo1roaiaon"

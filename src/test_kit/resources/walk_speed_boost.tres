@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StatModifier" format=3 uid="uid://epqab3w4n4cw"]
+
+[ext_resource type="Script" uid="uid://7ynfkuib1474" path="res://src/core/conditions/condition.gd" id="1_kskc5"]
+[ext_resource type="Script" uid="uid://xj2e7rxphdfn" path="res://src/core/stats/stat_modifier.gd" id="2_rhg7s"]
+
+[resource]
+script = ExtResource("2_rhg7s")
+stat_name = &"walk_speed"
+value = 4.0
+metadata/_custom_type_script = "uid://xj2e7rxphdfn"
