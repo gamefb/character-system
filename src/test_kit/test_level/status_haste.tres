@@ -9,5 +9,6 @@ script = ExtResource("2_jqmgy")
 status_name = &"haste"
 display_name = "Haste"
 duration = 3.0
+stack_type = 2
 modifiers = Array[ExtResource("1_ulx2j")]([ExtResource("2_bjd52")])
 metadata/_custom_type_script = "uid://dgpljqbq2ygp5"
