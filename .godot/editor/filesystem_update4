@@ -1,7 +1,0 @@
-res://src/core/conditions/condition.gd
-res://src/test_kit/test_level/test_level.tscn
-res://src/core/conditions/effect_context.gd
-res://src/core/stats/stat.gd
-res://src/core/stats/stat_modifier.gd
-res://src/core/statuses/status.gd
-res://src/core/statuses/status_manager.gd

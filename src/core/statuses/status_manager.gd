@@ -10,6 +10,7 @@ func apply_status(status: Status, stacks: int = 1) -> void:
 	if active_statuses.has(status.status_name):
 		# Status already in use
 		tracker = active_statuses[status.status_name]
+		# TODO: IF A STACK ALREADY EXISTS, THIS SHOULD HANDLE A NEW STATUS COMING IN WITH HIGHER PRIORITY
 		tracker.add_to_stacks(stacks)
 	else:
 		# New status
@@ -30,6 +31,7 @@ func _process(delta: float) -> void:
 			stat_manager.remove_modifiers_from_source(status_name)
 			active_statuses.erase(status_name)
 
+
 # Data associated with the current state of each active status
 class StatusTracker:
 	var status: Status
@@ -48,6 +50,7 @@ class StatusTracker:
 		update_scale()
 	
 	func add_to_stacks(incoming: int):
+		# TODO: ADD IN PRIORITY STACKING
 		match status.stack_type:
 			Status.StackType.STACK:
 				stacks = incoming if incoming > stacks else stacks

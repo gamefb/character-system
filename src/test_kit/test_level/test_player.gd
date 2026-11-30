@@ -6,6 +6,7 @@ const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 
 @export var haste: Status
+@export var boots: Status
 
 @export var stat_manager: StatManager
 @export var status_manager: StatusManager
@@ -16,6 +17,8 @@ var walk_speed: float:
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("upgrade"):
 		status_manager.apply_status(haste)
+	if Input.is_action_just_pressed("ui_text_backspace"):
+		status_manager.apply_status(boots)
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
