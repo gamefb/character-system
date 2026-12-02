@@ -3,13 +3,18 @@ extends Stat
 
 signal pool_changed(pool_value: float)
 
+@export var starts_full: bool = true
 var pool_value: float:
-	set(value):
-		pool_value = clampf(value, min_value, base_value)
+	set(new_value):
+		pool_value = clampf(new_value, min_value, value)
 		pool_changed.emit(pool_value)
 
+func _init() -> void:
+	if starts_full:
+		pool_value = value
+
 func utilize(amount: float) -> bool:
-	if pool_value <= min_value or pool_value >= value:
+	if pool_value <= min_value:
 		return false
 	pool_value += amount
 	return true

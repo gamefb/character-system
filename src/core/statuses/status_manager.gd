@@ -1,21 +1,37 @@
 class_name StatusManager
 extends Node
 
+signal status_applied(status: StatusTracker)
+signal status_removed(status: StatusTracker)
+signal status_stacks_updated(status: StatusTracker)
+
 @export var stat_manager: StatManager
 
 var active_statuses: Dictionary[StringName, StatusTracker]
 
 func apply_status(status: Status, stacks: int = 1) -> void:
 	var tracker: StatusTracker
+	# Unit already has this status
 	if active_statuses.has(status.status_name):
 		# Status already in use
 		tracker = active_statuses[status.status_name]
-		# TODO: IF A STACK ALREADY EXISTS, THIS SHOULD HANDLE A NEW STATUS COMING IN WITH HIGHER PRIORITY
-		tracker.add_to_stacks(stacks)
+		if status.priority > tracker.status.priority:
+			# Unit has a lower priority status, remove the old one and apply the new one
+			stat_manager.remove_modifiers_from_source(tracker.status.status_name)
+			status_removed.emit(tracker)
+			tracker = StatusTracker.new(status, stacks)
+			active_statuses[status.status_name] = tracker
+			status_applied.emit(tracker)
+			apply_status_modifiers(tracker)
+		elif status.priority == tracker.status.priority:
+			# Unit already has a status, use stacking rules in the tracker
+			tracker.add_to_stacks(stacks)
+			status_stacks_updated.emit(tracker)
 	else:
 		# New status
 		tracker = StatusTracker.new(status, stacks)
 		active_statuses[status.status_name] = tracker
+		status_applied.emit(tracker)
 		apply_status_modifiers(tracker)
 
 func apply_status_modifiers(tracker: StatusTracker):
@@ -29,6 +45,7 @@ func _process(delta: float) -> void:
 		var status_tracker := active_statuses[status_name]
 		if not status_tracker.active(delta):
 			stat_manager.remove_modifiers_from_source(status_name)
+			status_removed.emit(status_tracker)
 			active_statuses.erase(status_name)
 
 
@@ -50,7 +67,6 @@ class StatusTracker:
 		update_scale()
 	
 	func add_to_stacks(incoming: int):
-		# TODO: ADD IN PRIORITY STACKING
 		match status.stack_type:
 			Status.StackType.STACK:
 				stacks = incoming if incoming > stacks else stacks

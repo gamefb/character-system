@@ -34,7 +34,7 @@ func add_modifier(stat_name: StringName, mod: StatModifier) -> void:
 func remove_modifiers_from_source(source: StringName) -> void:
 	for stat in stats.values():
 		stat = stat as Stat
-		for mod in stat.modifiers:
+		for mod in stat.modifiers.duplicate():
 			if mod.source == source:
 				stat.remove_modifier(mod)
 
