@@ -10,7 +10,7 @@ extends Resource
 @export var priority: int = 0
 @export_group("Modifiers")
 @export var modifier_scales_with_stacks: bool = false
-@export var modifiers: Array[StatModifier]
+@export var boosts: Array[Boost]
 
 enum StackType {
 	STACK,

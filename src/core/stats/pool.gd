@@ -9,7 +9,7 @@ var pool_value: float:
 		pool_value = clampf(new_value, min_value, value)
 		pool_changed.emit(pool_value)
 
-func _init() -> void:
+func setup() -> void:
 	if starts_full:
 		pool_value = value
 

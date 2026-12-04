@@ -16,9 +16,9 @@ var walk_speed: float:
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("upgrade"):
-		status_manager.apply_status(haste)
+		status_manager.apply_status(haste, EffectContext.new(self, self))
 	if Input.is_action_just_pressed("ui_text_backspace"):
-		status_manager.apply_status(boots)
+		status_manager.apply_status(boots, EffectContext.new(self, self))
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.

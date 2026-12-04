@@ -9,62 +9,74 @@ signal status_stacks_updated(status: StatusTracker)
 
 var active_statuses: Dictionary[StringName, StatusTracker]
 
-func apply_status(status: Status, stacks: int = 1) -> void:
+func apply_status(status: Status, ctx: EffectContext, stacks: int = 1) -> void:
 	var tracker: StatusTracker
-	# Unit already has this status
 	if active_statuses.has(status.status_name):
-		# Status already in use
+		# Unit already has this status
 		tracker = active_statuses[status.status_name]
 		if status.priority > tracker.status.priority:
-			# Unit has a lower priority status, remove the old one and apply the new one
-			stat_manager.remove_modifiers_from_source(tracker.status.status_name)
+			# Incoming status has higher priority
+			tracker.end_status()
 			status_removed.emit(tracker)
-			tracker = StatusTracker.new(status, stacks)
+			tracker = StatusTracker.new(status, ctx, stacks)
 			active_statuses[status.status_name] = tracker
+			tracker.apply_status()
 			status_applied.emit(tracker)
-			apply_status_modifiers(tracker)
-		elif status.priority == tracker.status.priority:
-			# Unit already has a status, use stacking rules in the tracker
+		elif status.priority == tracker.status.priority: 
+			# Status has same priority, stack
 			tracker.add_to_stacks(stacks)
 			status_stacks_updated.emit(tracker)
-	else:
-		# New status
-		tracker = StatusTracker.new(status, stacks)
+	else: # This is a completely new status
+		tracker = StatusTracker.new(status, ctx, stacks)
 		active_statuses[status.status_name] = tracker
+		tracker.apply_status()
 		status_applied.emit(tracker)
-		apply_status_modifiers(tracker)
-
-func apply_status_modifiers(tracker: StatusTracker):
-	var mods := tracker.modifiers
-	for mod in mods:
-		# Attach the modifier to the modifiers designated stat
-		stat_manager.add_modifier(mod.stat_name, mod)
 
 func _process(delta: float) -> void:
+	# Count down statuses that are timed
 	for status_name in active_statuses.keys():
-		var status_tracker := active_statuses[status_name]
-		if not status_tracker.active(delta):
-			stat_manager.remove_modifiers_from_source(status_name)
-			status_removed.emit(status_tracker)
+		var tracker := active_statuses[status_name]
+		if not tracker.active(delta):
+			tracker.end_status()
+			status_removed.emit(tracker)
 			active_statuses.erase(status_name)
 
+func _notification(what: int) -> void:
+	# Revoke boosts when this node is freed, so a unit that dies with an
+	# active status does not leave its Stat and boosts holding each other.
+	if what == NOTIFICATION_PREDELETE:
+		for tracker in active_statuses.values():
+			tracker.end_status()
 
 # Data associated with the current state of each active status
 class StatusTracker:
 	var status: Status
 	var stacks: int
 	var _timer: float
-	var modifiers: Array[StatModifier]
+	# TODO: MIGRATE MODIFIER TO GENERIC BOOSTS
+	var boosts: Array[Boost]
+	var ctx: EffectContext
 	
-	func _init(new_status: Status, starting_stacks: int) -> void:
+	func _init(new_status: Status, new_ctx: EffectContext, starting_stacks: int) -> void:
 		status = new_status
+		ctx = new_ctx
 		stacks = starting_stacks
 		_timer = status.duration
-		for mod in status.modifiers:
-			var copy := mod.duplicate()
+		for boost in status.boosts:
+			var copy := boost.duplicate() as Boost
 			copy.source = status.status_name
-			modifiers.append(copy)
+			boosts.append(copy)
 		update_scale()
+	
+	func apply_status():
+		for boost in boosts:
+			if Condition.all_pass(boost.conditions, ctx):
+				# FIXME: THIS ONLY DOES ON APPLY, NEED TO ALSO SHOW THAT AN APPLICATION FAILED
+				boost.grant(ctx)
+		
+	func end_status():
+		for boost in boosts:
+			boost.revoke(ctx)
 	
 	func add_to_stacks(incoming: int):
 		match status.stack_type:
@@ -89,5 +101,5 @@ class StatusTracker:
 	func update_scale() -> void:
 		if not status.modifier_scales_with_stacks:
 			return
-		for mod in modifiers:
-			mod.scale = stacks
+		for boost in boosts:
+			boost.scale = stacks

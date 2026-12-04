@@ -17,3 +17,10 @@ func _init(effect_source: Node, effect_target: Node) -> void:
 	source = effect_source if is_instance_valid(effect_source) else null
 	target = effect_target if is_instance_valid(effect_target) else null
 	
+func depth() -> int:
+	var count := 0
+	var link := cause
+	while link:
+		count += 1
+		link = link.cause
+	return count

@@ -20,11 +20,13 @@ func get_stat_value(stat_name: StringName) -> float:
 	return stat.value if stat else 0.0
 
 func add_stat(stat: Stat) -> void:
-	stats[stat.stat_name] = stat # FIXME: THIS MIGHT CAUSE SHARED DATA
+	var new_stat: Stat = stat.duplicate() as Stat
+	new_stat.setup()
+	stats[stat.stat_name] = new_stat # FIXME: THIS MIGHT CAUSE SHARED DATA
 	# Connect to stat base value updates
 	# and broadcast that a stat has changed
-	stat.value_changed.connect(func(val):
-		stat_changed.emit(stat.stat_name, val))
+	new_stat.value_changed.connect(func(val):
+		stat_changed.emit(new_stat.stat_name, val))
 
 func add_modifier(stat_name: StringName, mod: StatModifier) -> void:
 	var stat := get_stat(stat_name)
@@ -40,9 +42,6 @@ func remove_modifiers_from_source(source: StringName) -> void:
 
 func _load_from_preset(preset: StatPreset) -> void:
 	for stat_data in preset.stats:
-		var stat = Stat.new()
-		stat.stat_name = stat_data.stat_name
-		stat.base_value = stat_data.base_value
-		stat.min_value = stat_data.min_value
-		stat.max_value = stat_data.max_value
-		add_stat(stat)
+		# duplicate() keeps the subclass (e.g. Pool) and every exported value,
+		# and gives this manager its own copy instead of the shared .tres one.
+		add_stat(stat_data)
