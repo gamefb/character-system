@@ -1,0 +1,75 @@
+class_name StatusTracker
+extends RefCounted
+
+# Basic Info
+var status: Status
+var stacks: int
+var _timer: float
+
+# Always active
+var boosts: Array[Boost]
+var event_effects: Array[EventEffect]
+
+# Lifecycle effects
+var on_apply_effects: Array[Effect]
+var on_tick_effects: Array[Effect]
+var on_end_effects: Array[Effect]
+
+var ctx: EffectContext
+
+func _init(new_status: Status, new_ctx: EffectContext, starting_stacks: int) -> void:
+	status = new_status
+	ctx = new_ctx
+	stacks = starting_stacks
+	_timer = status.duration
+	for boost in status.boosts:
+		var copy := boost.duplicate() as Boost
+		copy.source = status.status_name
+		boosts.append(copy)
+	for effect in status.effects:
+		# Event Effects
+		pass
+	# Handle on lifecycle effects
+	for effect in status.on_apply_effects:
+		pass
+	for effect in status.on_tick_effects:
+		pass
+	for effect in status.on_end_effect:
+		pass
+	update_scale()
+
+func apply_status():
+	for boost in boosts:
+		if Condition.all_pass(boost.conditions, ctx):
+			# FIXME: THIS ONLY DOES ON APPLY, NEED TO ALSO SHOW THAT AN APPLICATION FAILED
+			boost.grant(ctx)
+	
+func end_status():
+	for boost in boosts:
+		boost.revoke()
+
+func add_to_stacks(incoming: int):
+	match status.stack_type:
+		Status.StackType.STACK:
+			stacks = incoming if incoming > stacks else stacks
+			_timer = status.duration
+		Status.StackType.OVERWRITE:
+			stacks = incoming
+			_timer = status.duration
+		Status.StackType.ADDITIVE:
+			stacks += incoming
+	update_scale()
+
+func active(delta: float) -> bool:
+	_timer -= delta
+	if _timer <= 0.0:
+		stacks -= 1
+		update_scale()
+		_timer = status.duration
+	return stacks > 0
+
+func update_scale() -> void:
+	if not status.modifier_scales_with_stacks:
+		return
+	for boost in boosts:
+		boost.scale = stacks

@@ -1,5 +1,10 @@
+# TODO: CONSOLIDATE EVENTBOOST INTO BOOST SO THAT ANY BOOST CAN BE EVENT DRIVEN
+# RIGHT NOW ALL SUBCLASSES CAN ONLY BE ONE OR THE OTHER
+# TAKE OUT EFFECTS
 class_name EventBoost
 extends Boost
+## A subclass of [Boost] that allows for an [Effect] or [Boost] to take effect.
+## during a specifc [UnitEvent]
 
 enum Who {
 	SELF,
@@ -22,13 +27,13 @@ func grant(ctx: EffectContext):
 		if child is UnitEvents:
 			_unit_events = child
 			break
-	connected_event = StringName(UnitEvents.EventType.keys()[event].to_lower())
-	if not _unit_events or _unit_events.has_signal(connected_event):
+	if not _unit_events:
 		return
+	connected_event = UnitEvents.get_event_signal(event)
 	_holder = ctx.target
 	_unit_events.connect(connected_event, _on_event)
 	
-func revoke(ctx: EffectContext):
+func revoke():
 	# TODO: NEED TO REMOVE THE BOOST FROM THE UNIT
 	if _unit_events and _unit_events.is_connected(connected_event, _on_event):
 		_unit_events.disconnect(connected_event, _on_event)

@@ -1,15 +1,15 @@
 [gd_resource type="Resource" script_class="Status" format=3 uid="uid://wig6hocjogbe"]
 
-[ext_resource type="Script" uid="uid://c0uappmscsyyj" path="res://src/core/statuses/boost.gd" id="1_ulx2j"]
+[ext_resource type="Script" uid="uid://c0uappmscsyyj" path="res://src/core/statuses/boost/boost.gd" id="1_ulx2j"]
 [ext_resource type="Resource" uid="uid://epqab3w4n4cw" path="res://src/test_kit/resources/walk_speed_boost.tres" id="2_bjd52"]
 [ext_resource type="Script" uid="uid://dgpljqbq2ygp5" path="res://src/core/statuses/status.gd" id="2_jqmgy"]
+[ext_resource type="Script" uid="uid://bs5dd4venvyrd" path="res://src/core/effects/effect.gd" id="3_bjd52"]
 
 [resource]
 script = ExtResource("2_jqmgy")
 status_name = &"haste"
 display_name = "Haste"
 duration = 3.0
-stack_type = 2
 modifier_scales_with_stacks = true
 boosts = Array[ExtResource("1_ulx2j")]([ExtResource("2_bjd52")])
 metadata/_custom_type_script = "uid://dgpljqbq2ygp5"

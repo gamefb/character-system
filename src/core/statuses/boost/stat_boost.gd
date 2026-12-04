@@ -20,7 +20,7 @@ func grant(ctx: EffectContext) -> void:
 	if _stat:
 		_stat.add_boost(self)
 
-func revoke(ctx: EffectContext) -> void:
+func revoke() -> void:
 	if _stat:
 		_stat.remove_boost(self)
 		_stat = null
