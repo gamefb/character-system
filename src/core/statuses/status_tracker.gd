@@ -26,9 +26,6 @@ func _init(new_status: Status, new_ctx: EffectContext, starting_stacks: int) -> 
 		var copy := boost.duplicate() as Boost
 		copy.source = status.status_name
 		boosts.append(copy)
-	for effect in status.effects:
-		# Event Effects
-		pass
 	# Handle on lifecycle effects
 	for effect in status.on_apply_effects:
 		pass
@@ -77,3 +74,10 @@ func _update_scale() -> void:
 		return
 	for boost in boosts:
 		boost.scale = stacks
+
+# Events get their own function rather than broadcasting
+# with an id to avoid every effect listening to every 
+func on_unit_event(event_type: UnitEvents.EventType,ctx: EffectContext):
+	for event_effect in status.effects:
+		if event_effect.event == event_type:
+			event_effect.effect.apply(ctx)

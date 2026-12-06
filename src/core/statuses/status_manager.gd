@@ -6,8 +6,12 @@ signal status_removed(status: StatusTracker)
 signal status_stacks_updated(status: StatusTracker)
 
 @export var stat_manager: StatManager
+@export var unit_events: UnitEvents
 
 var active_statuses: Dictionary[StringName, StatusTracker]
+
+func _ready() -> void:
+	unit_events.unit_event_occured.connect(_on_unit_event)
 
 func apply_status(status: Status, ctx: EffectContext, stacks: int = 1) -> void:
 	var tracker: StatusTracker
@@ -40,6 +44,11 @@ func _process(delta: float) -> void:
 			tracker.end_status()
 			active_statuses.erase(status_name)
 			status_removed.emit(tracker)
+
+func _on_unit_event(event_type: UnitEvents.EventType, ctx: EffectContext):
+	for tracker in active_statuses.values():
+		var t: StatusTracker = tracker
+		t.on_unit_event(event_type, ctx)
 
 func _notification(what: int) -> void:
 	# Revoke boosts when this node is freed, so a unit that dies with an
