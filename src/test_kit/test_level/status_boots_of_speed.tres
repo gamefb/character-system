@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://c0uappmscsyyj" path="res://src/core/statuses/boost/boost.gd" id="1_qa43q"]
 [ext_resource type="Resource" uid="uid://epqab3w4n4cw" path="res://src/test_kit/resources/walk_speed_boost.tres" id="2_7e108"]
 [ext_resource type="Script" uid="uid://dgpljqbq2ygp5" path="res://src/core/statuses/status.gd" id="2_imxb1"]
-[ext_resource type="Script" uid="uid://d2rbrsk2vp1m1" path="res://src/core/effects/event_effect.gd" id="3_13eyt"]
-[ext_resource type="Script" uid="uid://bs5dd4venvyrd" path="res://src/core/effects/effect.gd" id="4_pocxa"]
+[ext_resource type="Script" uid="uid://d2rbrsk2vp1m1" path="res://src/core/statuses/effects/event_effect.gd" id="3_13eyt"]
+[ext_resource type="Script" uid="uid://bs5dd4venvyrd" path="res://src/core/statuses/effects/effect.gd" id="4_pocxa"]
 
 [resource]
 script = ExtResource("2_imxb1")

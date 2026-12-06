@@ -38,8 +38,8 @@ func _process(delta: float) -> void:
 		var tracker := active_statuses[status_name]
 		if not tracker.active(delta):
 			tracker.end_status()
-			status_removed.emit(tracker)
 			active_statuses.erase(status_name)
+			status_removed.emit(tracker)
 
 func _notification(what: int) -> void:
 	# Revoke boosts when this node is freed, so a unit that dies with an

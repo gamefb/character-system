@@ -12,6 +12,9 @@ extends Resource
 ## The [Condition] set that needs to be set for an [Effect] to take place.
 ## Leave empty to always have an [Effect] trigger.
 @export var conditions: Array[Condition]
+## An optional parameter that allows the effect scale with the
+## number of stacks if associated with a [Status]
+var scale: int = 1 # TODO: MOVE SCALE FOR BOTH BOOST AND EFFECT INTO CONTEXT MAYBE?
 
 ## Helper function to apply an array of [Effect] used in other classes,
 ## such as in a [Status]

@@ -36,17 +36,20 @@ func _init(new_status: Status, new_ctx: EffectContext, starting_stacks: int) -> 
 		pass
 	for effect in status.on_end_effect:
 		pass
-	update_scale()
+	_update_scale()
 
 func apply_status():
 	for boost in boosts:
 		if Condition.all_pass(boost.conditions, ctx):
 			# FIXME: THIS ONLY DOES ON APPLY, NEED TO ALSO SHOW THAT AN APPLICATION FAILED
 			boost.grant(ctx)
+	Effect.apply_all(status.on_apply_effects, ctx)
 	
 func end_status():
 	for boost in boosts:
 		boost.revoke()
+	# TODO: WHAT CTX SHOULD EVEN BE PASSED HERE?
+	Effect.apply_all(status.on_end_effect, ctx)
 
 func add_to_stacks(incoming: int):
 	match status.stack_type:
@@ -58,17 +61,18 @@ func add_to_stacks(incoming: int):
 			_timer = status.duration
 		Status.StackType.ADDITIVE:
 			stacks += incoming
-	update_scale()
+	_update_scale()
 
 func active(delta: float) -> bool:
 	_timer -= delta
 	if _timer <= 0.0:
 		stacks -= 1
-		update_scale()
+		_update_scale()
+		Effect.apply_all(status.on_tick_effects, ctx)
 		_timer = status.duration
 	return stacks > 0
 
-func update_scale() -> void:
+func _update_scale() -> void:
 	if not status.modifier_scales_with_stacks:
 		return
 	for boost in boosts:
