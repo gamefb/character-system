@@ -11,9 +11,13 @@ extends RefCounted
 const MAX_DEPTH := 3
 
 ## The one that initiated the [EffectContext].
-var source: Node
+var source: Node:
+	get:
+		return source if is_instance_valid(source) else null
 ## The recipiant of an [Effect].
-var target: Node
+var target: Node:
+	get:
+		return target if is_instance_valid(target) else null
 ## If scaling is turned on for a [Status], it can be stored here.
 var magnitude: float = 1.0
 ## The value passed by an [Effect]

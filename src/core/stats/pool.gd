@@ -12,6 +12,11 @@ signal pool_changed(pool_value: float)
 ## If set to true, the [member Pool.pool_value] is initialized at
 ## [member Stat.value]
 @export var starts_full: bool = true
+## If the [Pool] [member value] changes, the [member pool_value]
+## tries to keep the same proportion to the max.
+@export var keep_fraction: bool = false
+
+var _last_max: float = 0.0
 ## The transient value that can be adjusted.
 var pool_value: float:
 	set(new_value):
@@ -23,11 +28,26 @@ var pool_value: float:
 func setup() -> void:
 	if starts_full:
 		pool_value = value
+	_last_max = value
 
 ## Called to change [member Pool.pool_value] and returns a bool
 ## stating whether or not the value has been adjusted.
 func utilize(amount: float) -> bool:
 	if pool_value <= min_value or pool_value >= value:
 		return false
+	var old_value = pool_value
 	pool_value += amount
-	return true
+	return not is_equal_approx(pool_value, old_value)
+
+func _recalculate_cache() -> void:
+	super()
+	_fit_to_maximum()
+	
+func _fit_to_maximum() -> void:
+	var new_max := value
+	if keep_fraction and _last_max > 0.0:
+		if not is_equal_approx(new_max, _last_max):
+			pool_value = pool_value / _last_max * new_max
+	elif pool_value > new_max:
+		pool_value = new_max
+	_last_max = new_max

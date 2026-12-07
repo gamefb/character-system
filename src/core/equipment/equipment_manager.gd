@@ -1,10 +1,12 @@
 class_name EquipmentManager
 extends Node
+## A [Node] that tracks what one unit has equipped.
+##
+## Equipping an [Equipment] applies its statuses through 
+## the [StatusManager] and unequipping removes them.
+## [Equipment] can be applied on different [enum EquipmentSlot]
 
-@export var stat_manager: StatManager
-
-var equipped: Dictionary[EquipmentSlot, Equipment]
-
+## Defines the types of equipment slots available.
 enum EquipmentSlot {
 	HAND,
 	HELMET,
@@ -12,6 +14,19 @@ enum EquipmentSlot {
 	BOOTS,
 	RING
 }
+
+## Fires when a piece of [Equipment] has been put into an [enum EquipmentSlot]
+signal item_equipped(slot: EquipmentSlot, item: Equipment)
+## Fires when a piece of [Equipment] 
+## has been removed from an [enum EquipmentSlot]
+signal item_unequipped(slot: EquipmentSlot, item: Equipment)
+
+## Reference to the unit's [StatManager]
+@export var stat_manager: StatManager
+## The list of equipment currently equipped in each slot.
+var equipped: Dictionary[EquipmentSlot, Equipment]
+
+
 
 func equip(item: Equipment) -> void:
 	if equipped.has(item.slot):
