@@ -39,15 +39,18 @@ func utilize(amount: float) -> bool:
 	pool_value += amount
 	return not is_equal_approx(pool_value, old_value)
 
+## Recalculate [member static_adds_cache] and [member static_muls_cache]
 func _recalculate_cache() -> void:
 	super()
 	_fit_to_maximum()
-	
+
+## 
 func _fit_to_maximum() -> void:
 	var new_max := value
 	if keep_fraction and _last_max > 0.0:
 		if not is_equal_approx(new_max, _last_max):
 			pool_value = pool_value / _last_max * new_max
+	# After value changes, pool_value does not necessarily clamp to the new value
 	elif pool_value > new_max:
 		pool_value = new_max
 	_last_max = new_max

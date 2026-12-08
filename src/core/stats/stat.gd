@@ -39,10 +39,9 @@ enum BonusType {
 var boosts: Array[StatBoost]
 
 ## A cache for additives [StatBoost] introduced by statuses and passives that do not have [Condition]
-var static_adds_cache: float = 0
+var static_adds_cache: float = 0.0
 ## A cache for multipliers [StatBoost] introduced by statuses and passives that do not have [Condition]
-var static_muls_cache: float = 0
-## The defining value for a [Stat] that is read by other classes utlizing it.
+var static_muls_cache: float = 1.0
 var value: float:
 	get:
 		return clampf(base_value*static_muls_cache+static_adds_cache,
@@ -68,13 +67,12 @@ func remove_boost(boost:StatBoost) -> void:
 	boost.changed.disconnect(_recalculate_cache)
 	_recalculate_cache()
 
-## Recalculates [member static_adds_cache] and [member static_muls_cache]
+## Recalculates [member static_adds_cache] and [member static_muls_cache].
+## [Boost] with [Condition] will be added in and out of a [Stat] as they are applicable.
 func _recalculate_cache() -> void:
 	var adds := 0.0
-	var muls := 0.0
+	var muls := 1.0
 	for boost in boosts:
-		if not boost.conditions.is_empty():
-			continue
 		match boost.type:
 			BonusType.FLAT:
 				adds += boost.scaled_value
@@ -83,8 +81,3 @@ func _recalculate_cache() -> void:
 	static_adds_cache = adds
 	static_muls_cache = muls
 	value_changed.emit(value)
-
-## Calculates values on a tick to evaluate if a [Boost]
-## should take effect.
-func _recalculate_conditionals() -> void:
-	pass

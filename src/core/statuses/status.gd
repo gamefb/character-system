@@ -19,7 +19,7 @@ enum StackType {
 ## A human-readable name. Can be non-unique.
 @export var display_name: String
 ## How long a single stack should last in seconds. Set to inf to have it
-## never remove
+## never remove. It is effictively the "tick" rate of the [Status]
 @export var duration: float = 10
 
 @export_group("Stacking Behavior")

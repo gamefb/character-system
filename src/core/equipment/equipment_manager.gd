@@ -23,9 +23,10 @@ signal item_unequipped(slot: EquipmentSlot, item: Equipment)
 
 ## Reference to the unit's [StatManager]
 @export var stat_manager: StatManager
+## Reference to the unit's [StatusManager]
+@export var status_manager: StatusManager
 ## The list of equipment currently equipped in each slot.
 var equipped: Dictionary[EquipmentSlot, Equipment]
-
 
 
 func equip(item: Equipment) -> void:

@@ -6,7 +6,7 @@ extends Condition
 @export var min_stacks: int = 1
 @export var invert: bool = false
 
-func check(ctx: EffectContext) -> bool:
+func _check(ctx: EffectContext) -> bool:
 	var unit: Node = ctx.target if subject == Subject.TARGET else ctx.source
 	if not is_instance_valid(unit):
 		return false

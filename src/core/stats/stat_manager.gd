@@ -5,10 +5,14 @@ extends Node
 ## Each unit (player, AI, etc.) must have a [StatManager] in order to track a
 ## [Stat]. 
 
-## Signal that is called when a stat value is changed.
+## Signal that is called when a [member Stat.value] is changed.
 ## It is an alternative to [signal Stat.value_changed] if one must
 ## get all changes to each [Stat]
 signal stat_changed(stat_name: StringName, new_value: float)
+## Signal that is called when a [member Pool.pool_value] is changed.
+## It is an alternative to [signal Stat.value_changed] if one must
+## get all changes to each [Stat]
+signal pool_changed(pool_name: StringName, new_value: float)
 
 ## An optional parameter that allows for a [StatPreset] to be assigned.
 @export var stat_preset: StatPreset # Optional
@@ -17,14 +21,17 @@ signal stat_changed(stat_name: StringName, new_value: float)
 ## a single [member Stat.stat_name]
 var stats: Dictionary[StringName, Stat]
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if stat_preset:
 		_load_from_preset(stat_preset)
 
-## Returns the [Stat] in this [StatManager] is one is assigned.
+## Returns the [Stat] in this [StatManager] if one is assigned.
 func get_stat(stat_name: StringName) -> Stat:
 	return stats.get(stat_name)
+
+## Returns the [Pool] in this [StatManager] if one is assigned
+func get_pool(pool_name: StringName) -> Pool:
+	return get_stat(pool_name) as Pool
 
 ## Returns the [member Stat.value] of a [Stat] when given a [member Stat.stat_name]
 func get_stat_value(stat_name: StringName) -> float:
@@ -40,6 +47,9 @@ func add_stat(stat: Stat) -> void:
 	# and broadcast that a stat has changed
 	new_stat.value_changed.connect(func(val):
 		stat_changed.emit(new_stat.stat_name, val))
+	if new_stat is Pool:
+		new_stat.pool_changed.connect(func(val):
+			pool_changed.emit(new_stat.stat_name, val))
 
 ## Function that passes a [StatBoost] to a chosen [Stat]
 func add_modifier(stat_name: StringName, mod: StatBoost) -> void:

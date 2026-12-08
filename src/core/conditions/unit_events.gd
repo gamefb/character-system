@@ -16,16 +16,10 @@ signal unit_event_occurred(event_type: EventType, ctx: EffectContext)
 
 ## Convenient enum to pick from to subscribe to different events.
 enum EventType {
-	## The unit is about to deal damage
-	ON_ATTACK,
-	## The unit is about to receive damage
-	ON_ATTACKED,
-	## The unit has dealt damage
-	ON_DAMAGE,
-	## The unit has received damage
-	ON_DAMAGED,
-	## The unit has died
-	ON_DEATH,
-	## The unit has killed something
-	ON_KILL
+	ON_ATTACK, ## The unit is about to deal damage
+	ON_ATTACKED, ## The unit is about to receive damage
+	ON_DAMAGE, ## The unit has dealt damage
+	ON_DAMAGED, ## The unit has received damage
+	ON_DEATH, ## The unit has died
+	ON_KILL ## The unit has killed something
 }
