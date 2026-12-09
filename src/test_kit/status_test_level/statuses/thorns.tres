@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="Status" format=3 uid="uid://c4vpibnvqsgt8"]
+
+[ext_resource type="Script" uid="uid://c0uappmscsyyj" path="res://src/core/statuses/boost/boost.gd" id="1_qhwrr"]
+[ext_resource type="Script" uid="uid://d2rbrsk2vp1m1" path="res://src/core/statuses/effects/event_effect.gd" id="2_cdq06"]
+[ext_resource type="Script" uid="uid://7ynfkuib1474" path="res://src/core/conditions/condition.gd" id="3_nncbp"]
+[ext_resource type="Script" uid="uid://f4rrv040joey" path="res://src/test_kit/status_test_level/effects/test_pool_effect.gd" id="4_ghntv"]
+[ext_resource type="Script" uid="uid://dqfuwa0fjg3yi" path="res://src/test_kit/status_test_level/effects/test_record_effect.gd" id="5_7kbi7"]
+[ext_resource type="Script" uid="uid://bs5dd4venvyrd" path="res://src/core/statuses/effects/effect.gd" id="6_h7nxe"]
+[ext_resource type="Script" uid="uid://dgpljqbq2ygp5" path="res://src/core/statuses/status.gd" id="7_2na3d"]
+
+[sub_resource type="Resource" id="Resource_xyhk5"]
+script = ExtResource("4_ghntv")
+amount = -3.0
+subject = 1
+
+[sub_resource type="Resource" id="Resource_l0raw"]
+script = ExtResource("2_cdq06")
+event = 3
+effect = SubResource("Resource_xyhk5")
+
+[sub_resource type="Resource" id="Resource_5i13h"]
+script = ExtResource("5_7kbi7")
+label = &"thorns: ON_DAMAGED"
+
+[sub_resource type="Resource" id="Resource_umfgt"]
+script = ExtResource("2_cdq06")
+event = 3
+effect = SubResource("Resource_5i13h")
+
+[resource]
+script = ExtResource("7_2na3d")
+status_name = &"thorns"
+display_name = "Thorns"
+duration = inf
+effects = Array[ExtResource("2_cdq06")]([SubResource("Resource_l0raw"), SubResource("Resource_umfgt")])

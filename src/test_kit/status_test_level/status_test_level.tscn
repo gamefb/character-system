@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://dyb1id3s2ofoe"]
+
+[ext_resource type="Script" uid="uid://d0po8vl2agqky" path="res://src/test_kit/status_test_level/status_test_level.gd" id="1_5eo3v"]
+[ext_resource type="Resource" uid="uid://b0pruwogkffba" path="res://src/test_kit/status_test_level/statuses/haste.tres" id="2_5w2ip"]
+[ext_resource type="Resource" uid="uid://bccvabp2y8rnw" path="res://src/test_kit/status_test_level/statuses/might.tres" id="3_ubdnc"]
+[ext_resource type="Resource" uid="uid://jf0eovlyx2wr" path="res://src/test_kit/status_test_level/statuses/poison.tres" id="4_uxfhg"]
+[ext_resource type="Resource" uid="uid://c4vpibnvqsgt8" path="res://src/test_kit/status_test_level/statuses/thorns.tres" id="5_nelo0"]
+[ext_resource type="Resource" uid="uid://byal44436t0tc" path="res://src/test_kit/status_test_level/statuses/bloodlust.tres" id="6_m4qoa"]
+
+[node name="StatusTestLevel" type="Control" unique_id=1685540866]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5eo3v")
+haste = ExtResource("2_5w2ip")
+might = ExtResource("3_ubdnc")
+poison = ExtResource("4_uxfhg")
+thorns = ExtResource("5_nelo0")
+bloodlust = ExtResource("6_m4qoa")
+
+[node name="Background" type="ColorRect" parent="." unique_id=105381825]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.105882354, 0.11764706, 0.14117648, 1)
+
+[node name="Units" type="Node" parent="." unique_id=1737855177]
+unique_name_in_owner = true
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=660763779]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Columns" type="HBoxContainer" parent="Margin" unique_id=1243162111]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Checks" type="VBoxContainer" parent="Margin/Columns" unique_id=805257821]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ChecksTitle" type="Label" parent="Margin/Columns/Checks" unique_id=1495441983]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Automated checks"
+
+[node name="Summary" type="Label" parent="Margin/Columns/Checks" unique_id=283732496]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ChecksText" type="RichTextLabel" parent="Margin/Columns/Checks" unique_id=1849189740]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 13
+theme_override_font_sizes/bold_font_size = 13
+bbcode_enabled = true
+
+[node name="Sandbox" type="VBoxContainer" parent="Margin/Columns" unique_id=604873659]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SandboxTitle" type="Label" parent="Margin/Columns/Sandbox" unique_id=923284611]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Sandbox"
+
+[node name="Help" type="Label" parent="Margin/Columns/Sandbox" unique_id=1684317699]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.72156864, 0.7529412, 0.8, 1)
+text = "1  Haste on Hero: +4 walk_speed per stack, 3s per stack, max_stacks 3
+2  Might on Hero: +50% attack_strength for 5s, re-applying refreshes it
+3  Poison on Dummy: 5 stacks, one 5-damage tick per second
+4  Thorns on Dummy: ON_DAMAGED hurts the attacker for 3
+5  Bloodlust on Hero: ON_KILL heals the Hero for 20
+Space  Hero attacks Dummy for attack_strength        R  Reset units"
+
+[node name="UnitsText" type="RichTextLabel" parent="Margin/Columns/Sandbox" unique_id=945907386]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 13
+theme_override_font_sizes/bold_font_size = 13
+bbcode_enabled = true
+fit_content = true
+
+[node name="LogTitle" type="Label" parent="Margin/Columns/Sandbox" unique_id=188777569]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Log"
+
+[node name="LogText" type="RichTextLabel" parent="Margin/Columns/Sandbox" unique_id=820552248]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 13
+theme_override_font_sizes/bold_font_size = 13
+bbcode_enabled = true
+scroll_following = true

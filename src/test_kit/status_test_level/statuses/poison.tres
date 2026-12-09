@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="Status" format=3 uid="uid://jf0eovlyx2wr"]
+
+[ext_resource type="Script" uid="uid://c0uappmscsyyj" path="res://src/core/statuses/boost/boost.gd" id="1_8wddy"]
+[ext_resource type="Script" uid="uid://d2rbrsk2vp1m1" path="res://src/core/statuses/effects/event_effect.gd" id="2_mipld"]
+[ext_resource type="Script" uid="uid://bs5dd4venvyrd" path="res://src/core/statuses/effects/effect.gd" id="3_y6qnq"]
+[ext_resource type="Script" uid="uid://7ynfkuib1474" path="res://src/core/conditions/condition.gd" id="4_dovdk"]
+[ext_resource type="Script" uid="uid://dqfuwa0fjg3yi" path="res://src/test_kit/status_test_level/effects/test_record_effect.gd" id="5_td62x"]
+[ext_resource type="Script" uid="uid://f4rrv040joey" path="res://src/test_kit/status_test_level/effects/test_pool_effect.gd" id="6_fbghp"]
+[ext_resource type="Script" uid="uid://dgpljqbq2ygp5" path="res://src/core/statuses/status.gd" id="7_35ibo"]
+
+[sub_resource type="Resource" id="Resource_fdfpe"]
+script = ExtResource("5_td62x")
+label = &"poison: on_apply"
+
+[sub_resource type="Resource" id="Resource_igg48"]
+script = ExtResource("5_td62x")
+label = &"poison: on_end"
+
+[sub_resource type="Resource" id="Resource_p0sfj"]
+script = ExtResource("6_fbghp")
+
+[sub_resource type="Resource" id="Resource_jda4f"]
+script = ExtResource("5_td62x")
+label = &"poison: on_tick"
+
+[resource]
+script = ExtResource("7_35ibo")
+status_name = &"poison"
+display_name = "Poison"
+duration = 1.0
+max_stacks = 5
+on_apply_effects = Array[ExtResource("3_y6qnq")]([SubResource("Resource_fdfpe")])
+on_tick_effects = Array[ExtResource("3_y6qnq")]([SubResource("Resource_p0sfj"), SubResource("Resource_jda4f")])
+on_end_effect = Array[ExtResource("3_y6qnq")]([SubResource("Resource_igg48")])

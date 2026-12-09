@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="Status" format=3 uid="uid://bccvabp2y8rnw"]
+
+[ext_resource type="Script" uid="uid://c0uappmscsyyj" path="res://src/core/statuses/boost/boost.gd" id="1_rsxag"]
+[ext_resource type="Script" uid="uid://7ynfkuib1474" path="res://src/core/conditions/condition.gd" id="2_frdh1"]
+[ext_resource type="Script" uid="uid://bq6xye84vqx8u" path="res://src/core/statuses/boost/stat_boost.gd" id="3_dnc26"]
+[ext_resource type="Script" uid="uid://d2rbrsk2vp1m1" path="res://src/core/statuses/effects/event_effect.gd" id="4_7enss"]
+[ext_resource type="Script" uid="uid://bs5dd4venvyrd" path="res://src/core/statuses/effects/effect.gd" id="5_rkvku"]
+[ext_resource type="Script" uid="uid://dqfuwa0fjg3yi" path="res://src/test_kit/status_test_level/effects/test_record_effect.gd" id="6_wboay"]
+[ext_resource type="Script" uid="uid://dgpljqbq2ygp5" path="res://src/core/statuses/status.gd" id="7_i45yk"]
+
+[sub_resource type="Resource" id="Resource_frhc8"]
+script = ExtResource("3_dnc26")
+stat_name = &"attack_strength"
+type = 1
+value = 0.5
+boost_name = &"might_attack"
+
+[sub_resource type="Resource" id="Resource_ut5ir"]
+script = ExtResource("6_wboay")
+label = &"might: on_apply"
+
+[sub_resource type="Resource" id="Resource_tjgcy"]
+script = ExtResource("6_wboay")
+label = &"might: on_end"
+
+[resource]
+script = ExtResource("7_i45yk")
+status_name = &"might"
+display_name = "Might"
+duration = 5.0
+stack_type = 0
+boosts = Array[ExtResource("1_rsxag")]([SubResource("Resource_frhc8")])
+on_apply_effects = Array[ExtResource("5_rkvku")]([SubResource("Resource_ut5ir")])
+on_end_effect = Array[ExtResource("5_rkvku")]([SubResource("Resource_tjgcy")])

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="Status" format=3 uid="uid://byal44436t0tc"]
+
+[ext_resource type="Script" uid="uid://c0uappmscsyyj" path="res://src/core/statuses/boost/boost.gd" id="1_ox6n0"]
+[ext_resource type="Script" uid="uid://d2rbrsk2vp1m1" path="res://src/core/statuses/effects/event_effect.gd" id="2_ufw0l"]
+[ext_resource type="Script" uid="uid://7ynfkuib1474" path="res://src/core/conditions/condition.gd" id="3_cukbg"]
+[ext_resource type="Script" uid="uid://f4rrv040joey" path="res://src/test_kit/status_test_level/effects/test_pool_effect.gd" id="4_ywt10"]
+[ext_resource type="Script" uid="uid://dqfuwa0fjg3yi" path="res://src/test_kit/status_test_level/effects/test_record_effect.gd" id="5_dywlc"]
+[ext_resource type="Script" uid="uid://bs5dd4venvyrd" path="res://src/core/statuses/effects/effect.gd" id="6_ek8iv"]
+[ext_resource type="Script" uid="uid://dgpljqbq2ygp5" path="res://src/core/statuses/status.gd" id="7_ujjwp"]
+
+[sub_resource type="Resource" id="Resource_33y6v"]
+script = ExtResource("4_ywt10")
+amount = 20.0
+subject = 1
+
+[sub_resource type="Resource" id="Resource_c8rrw"]
+script = ExtResource("2_ufw0l")
+event = 5
+effect = SubResource("Resource_33y6v")
+
+[sub_resource type="Resource" id="Resource_v77py"]
+script = ExtResource("5_dywlc")
+label = &"bloodlust: ON_KILL"
+
+[sub_resource type="Resource" id="Resource_qd6ke"]
+script = ExtResource("2_ufw0l")
+event = 5
+effect = SubResource("Resource_v77py")
+
+[resource]
+script = ExtResource("7_ujjwp")
+status_name = &"bloodlust"
+display_name = "Bloodlust"
+duration = inf
+effects = Array[ExtResource("2_ufw0l")]([SubResource("Resource_c8rrw"), SubResource("Resource_qd6ke")])

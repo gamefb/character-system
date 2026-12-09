@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="Status" format=3 uid="uid://b0pruwogkffba"]
+
+[ext_resource type="Script" uid="uid://c0uappmscsyyj" path="res://src/core/statuses/boost/boost.gd" id="1_kd0bi"]
+[ext_resource type="Script" uid="uid://7ynfkuib1474" path="res://src/core/conditions/condition.gd" id="2_ht8eb"]
+[ext_resource type="Script" uid="uid://bq6xye84vqx8u" path="res://src/core/statuses/boost/stat_boost.gd" id="3_5v1ff"]
+[ext_resource type="Script" uid="uid://d2rbrsk2vp1m1" path="res://src/core/statuses/effects/event_effect.gd" id="4_qy8ip"]
+[ext_resource type="Script" uid="uid://bs5dd4venvyrd" path="res://src/core/statuses/effects/effect.gd" id="5_bvod7"]
+[ext_resource type="Script" uid="uid://dqfuwa0fjg3yi" path="res://src/test_kit/status_test_level/effects/test_record_effect.gd" id="6_kfjdd"]
+[ext_resource type="Script" uid="uid://dgpljqbq2ygp5" path="res://src/core/statuses/status.gd" id="7_8d3aq"]
+
+[sub_resource type="Resource" id="Resource_6nov5"]
+script = ExtResource("3_5v1ff")
+stat_name = &"walk_speed"
+value = 4.0
+boost_name = &"haste_speed"
+
+[sub_resource type="Resource" id="Resource_xm24k"]
+script = ExtResource("6_kfjdd")
+label = &"haste: on_apply"
+
+[sub_resource type="Resource" id="Resource_q1byk"]
+script = ExtResource("6_kfjdd")
+label = &"haste: on_end"
+
+[sub_resource type="Resource" id="Resource_6t5x2"]
+script = ExtResource("6_kfjdd")
+label = &"haste: on_tick"
+
+[resource]
+script = ExtResource("7_8d3aq")
+status_name = &"haste"
+display_name = "Haste"
+duration = 3.0
+max_stacks = 3
+modifier_scales_with_stacks = true
+boosts = Array[ExtResource("1_kd0bi")]([SubResource("Resource_6nov5")])
+on_apply_effects = Array[ExtResource("5_bvod7")]([SubResource("Resource_xm24k")])
+on_tick_effects = Array[ExtResource("5_bvod7")]([SubResource("Resource_6t5x2")])
+on_end_effect = Array[ExtResource("5_bvod7")]([SubResource("Resource_q1byk")])

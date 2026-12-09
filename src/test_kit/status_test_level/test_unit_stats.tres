@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StatPreset" format=3 uid="uid://bnseylh4hly3h"]
+
+[ext_resource type="Script" uid="uid://b643xqehbbqcd" path="res://src/core/stats/stat_preset.gd" id="1_x3usb"]
+[ext_resource type="Script" uid="uid://rpnnwyg3w002" path="res://src/core/stats/stat.gd" id="2_k2ynk"]
+[ext_resource type="Resource" uid="uid://cyykhwkh42keb" path="res://src/test_kit/resources/health.tres" id="3_u7yfq"]
+[ext_resource type="Resource" uid="uid://c6adj8lynfjxb" path="res://src/test_kit/resources/walk_speed.tres" id="4_4ocfc"]
+[ext_resource type="Resource" uid="uid://bhsxjj72g11k1" path="res://src/test_kit/resources/attack_strength.tres" id="5_pmpd6"]
+
+[resource]
+script = ExtResource("1_x3usb")
+stats = Array[ExtResource("2_k2ynk")]([ExtResource("3_u7yfq"), ExtResource("4_4ocfc"), ExtResource("5_pmpd6")])

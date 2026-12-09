@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://ciqyopkru3kxq"]
+
+[ext_resource type="Script" uid="uid://dsqm17g52mqsx" path="res://src/test_kit/status_test_level/test_unit.gd" id="1_w8f0h"]
+[ext_resource type="Script" uid="uid://ceupr6i48s8to" path="res://src/core/stats/stat_manager.gd" id="2_3ub5a"]
+[ext_resource type="Resource" uid="uid://bnseylh4hly3h" path="res://src/test_kit/status_test_level/test_unit_stats.tres" id="3_0714a"]
+[ext_resource type="Script" uid="uid://wvrmd3xn4f68" path="res://src/core/conditions/unit_events.gd" id="4_ahkck"]
+[ext_resource type="Script" uid="uid://c5joo1roaiaon" path="res://src/core/statuses/status_manager.gd" id="5_fxmnd"]
+
+[node name="TestUnit" type="Node" unique_id=215864893 node_paths=PackedStringArray("stat_manager", "status_manager", "unit_events")]
+script = ExtResource("1_w8f0h")
+stat_manager = NodePath("StatManager")
+status_manager = NodePath("StatusManager")
+unit_events = NodePath("UnitEvents")
+
+[node name="StatManager" type="Node" parent="." unique_id=505551212]
+script = ExtResource("2_3ub5a")
+stat_preset = ExtResource("3_0714a")
+
+[node name="UnitEvents" type="Node" parent="." unique_id=1777393892]
+script = ExtResource("4_ahkck")
+
+[node name="StatusManager" type="Node" parent="." unique_id=429920448 node_paths=PackedStringArray("stat_manager", "unit_events")]
+script = ExtResource("5_fxmnd")
+stat_manager = NodePath("../StatManager")
+unit_events = NodePath("../UnitEvents")
