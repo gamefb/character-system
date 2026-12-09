@@ -34,6 +34,17 @@ func _init(effect_source: Node, effect_target: Node) -> void:
 	source = effect_source if is_instance_valid(effect_source) else null
 	target = effect_target if is_instance_valid(effect_target) else null
 
+## Returns the context a [Status] on [param holder] keeps for its own boosts
+## and effects: a copy aimed at the holder, flagged [member from_status],
+## with this context as its [member cause].
+func for_status(holder: Node) -> EffectContext:
+	var ctx := EffectContext.new(source, holder)
+	ctx.amount = amount
+	ctx.tags = tags.duplicate()
+	ctx.from_status = true
+	ctx.cause = self
+	return ctx
+
 ## Used to evaluate the length of an [EffectContext] chain.
 func depth() -> int:
 	var count := 0

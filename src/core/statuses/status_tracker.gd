@@ -17,10 +17,13 @@ var on_end_effects: Array[Effect]
 
 var ctx: EffectContext
 
+# The boosts whose conditions currently pass
+var _granted: Array[Boost]
+
 func _init(new_status: Status, new_ctx: EffectContext, starting_stacks: int) -> void:
 	status = new_status
 	ctx = new_ctx
-	stacks = starting_stacks
+	stacks = mini(starting_stacks, status.max_stacks)
 	_timer = status.duration
 	for boost in status.boosts:
 		var copy := boost.duplicate() as Boost
@@ -36,18 +39,17 @@ func _init(new_status: Status, new_ctx: EffectContext, starting_stacks: int) -> 
 	_update_scale()
 
 func apply_status():
-	for boost in boosts:
-		if Condition.all_pass(boost.conditions, ctx):
-			# FIXME: THIS ONLY DOES ON APPLY, NEED TO ALSO SHOW THAT AN APPLICATION FAILED
-			# TODO: APPLY CONDITIONAL BOOSTS AS THEY BECOME APPLICABLE
-			boost.grant(ctx)
+	# FIXME: NEED TO ALSO SHOW THAT AN APPLICATION FAILED
+	_refresh_boosts()
 	Effect.apply_all(status.on_apply_effects, ctx)
 	
-func end_status():
-	for boost in boosts:
+## Pass false to only revoke the boosts, without running on_end effects.
+func end_status(run_effects: bool = true):
+	for boost in _granted:
 		boost.revoke()
-	# TODO: WHAT CTX SHOULD EVEN BE PASSED HERE?
-	Effect.apply_all(status.on_end_effect, ctx)
+	_granted.clear()
+	if run_effects:
+		Effect.apply_all(status.on_end_effect, ctx)
 
 func add_to_stacks(incoming: int):
 	match status.stack_type:
@@ -59,20 +61,38 @@ func add_to_stacks(incoming: int):
 			_timer = status.duration
 		Status.StackType.ADDITIVE:
 			stacks += incoming
+	stacks = mini(stacks, status.max_stacks)
 	_update_scale()
 
 func active(delta: float) -> bool:
+	_refresh_boosts()
 	_timer -= delta
-	if _timer <= 0.0:
+	# A long frame can cover more than one duration, so tick once for each
+	while _timer <= 0.0 and stacks > 0:
+		_timer += status.duration
 		stacks -= 1
 		_update_scale()
 		Effect.apply_all(status.on_tick_effects, ctx)
-		_timer = status.duration
 	return stacks > 0
+
+# Grants the boosts whose conditions pass and revokes the ones whose
+# conditions have stopped passing.
+func _refresh_boosts() -> void:
+	for boost in boosts:
+		var passes := Condition.all_pass(boost.conditions, ctx)
+		if passes == _granted.has(boost):
+			continue
+		if passes:
+			boost.grant(ctx)
+			_granted.append(boost)
+		else:
+			boost.revoke()
+			_granted.erase(boost)
 
 func _update_scale() -> void:
 	if not status.modifier_scales_with_stacks:
 		return
+	ctx.magnitude = stacks
 	for boost in boosts:
 		boost.scale = stacks
 

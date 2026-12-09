@@ -11,7 +11,8 @@ func _check(ctx: EffectContext) -> bool:
 	if not is_instance_valid(unit):
 		return false
 	var status_manager: StatusManager = unit.get(&"status_manager") as StatusManager
-	if status_manager.active_statuses.has(status_name):
-		return status_manager.active_statuses[status_name].stacks >= min_stacks
-	return true 
+	var has_status := false
+	if status_manager and status_manager.active_statuses.has(status_name):
+		has_status = status_manager.active_statuses[status_name].stacks >= min_stacks
+	return has_status != invert
 	

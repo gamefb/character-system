@@ -429,7 +429,7 @@ func _condition_checks() -> void:
 	gate.passes = true
 	unit.status_manager._process(STEP)
 	_check_equal("that boost is granted once its condition starts passing", _speed(unit), 9.0,
-			"README known gap: conditions are only checked on apply")
+			"its conditions were not checked again")
 	_reset()
 
 	unit = _unit("Unit")
@@ -438,7 +438,7 @@ func _condition_checks() -> void:
 	gate.passes = false
 	unit.status_manager._process(STEP)
 	_check_equal("a granted boost is removed when its condition stops passing", _speed(unit), 5.0,
-			"README known gap: conditions are only checked on apply")
+			"its conditions were not checked again")
 	_reset()
 
 	var mark := _status(&"mark", INF)
@@ -451,13 +451,13 @@ func _condition_checks() -> void:
 	var without_mark := _unit("WithoutMark")
 	without_mark.receive_status(_follow_up(&"without mark", needs_mark), without_mark)
 	_check_equal("HasStatusCondition fails when the target lacks the status", _count(&"without mark"), 0,
-			"README known gap: it returns true when the status is absent")
+			"it passed although the status is absent")
 	var lacks_mark := HasStatusCondition.new()
 	lacks_mark.status_name = &"mark"
 	lacks_mark.invert = true
 	with_mark.receive_status(_follow_up(&"inverted", lacks_mark), with_mark)
 	_check_equal("HasStatusCondition.invert flips the result", _count(&"inverted"), 0,
-			"README known gap: invert is not used")
+			"invert was ignored")
 	_reset()
 
 
@@ -468,7 +468,7 @@ func _unit_event_checks() -> void:
 	var other := _unit("Other")
 	_check("StatusManager is connected to its unit's UnitEvents bus",
 			unit.unit_events.unit_event_occurred.is_connected(unit.status_manager._on_unit_event),
-			"StatusManager._ready connects to `unit_event_occured`; the signal is `unit_event_occurred`")
+			"_on_unit_event is not connected to unit_event_occurred")
 
 	# One status that listens for every event type with its own recorder.
 	var listener := _status(&"listener", INF)
@@ -570,7 +570,7 @@ func _context_checks() -> void:
 			_describe(tick))
 	_check("on_tick and on_end contexts are flagged from_status",
 			tick.get("from_status") == true and end.get("from_status") == true,
-			"nothing in the status system sets EffectContext.from_status")
+			"the context handed to the effects has from_status = false")
 	_reset()
 
 	unit = _unit("Unit")
@@ -601,7 +601,7 @@ func _context_checks() -> void:
 	doomed.receive_status(status, doomed)
 	doomed.free()
 	_check_equal("on_end effects are skipped when the unit itself is freed", _count(&"end on free"), 0,
-			"StatusManager's PREDELETE handler calls end_status(), which also runs on_end effects")
+			"freeing the unit ran its on_end effects")
 	_reset()
 
 	unit = _unit("Unit")
@@ -614,7 +614,7 @@ func _context_checks() -> void:
 	var runs := TestEmitEventEffect.runs
 	_check("an effect that re-triggers its own event stops by EffectContext.MAX_DEPTH (%d)" % EffectContext.MAX_DEPTH,
 			runs >= 1 and runs <= EffectContext.MAX_DEPTH + 1,
-			"it ran %d times; the test's own safety cap is %d (README known gap: MAX_DEPTH is not enforced)" % [
+			"it ran %d times; the test's own safety cap is %d" % [
 					runs, TestEmitEventEffect.SAFETY_CAP])
 	_reset()
 

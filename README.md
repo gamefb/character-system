@@ -82,7 +82,7 @@ Player (CharacterBody3D)
 └── UnitEvents
 ```
 
-The unit's root script needs `stat_manager` and `status_manager` properties. `StatBoost` and `HasStatusCondition` find them with `target.get(&"stat_manager")` / `get(&"status_manager")`.
+The unit's root script needs `stat_manager` and `status_manager` properties. `StatBoost` and `HasStatusCondition` find them with `target.get(&"stat_manager")` / `get(&"status_manager")`. `StatusManager` treats its parent as the unit: every status it holds targets that node, whatever target the caller's `EffectContext` names.
 
 ```gdscript
 @export var stat_manager: StatManager
@@ -177,13 +177,9 @@ A label in the scene shows the current walk speed.
 
 The project is mid-refactor, so a few pieces don't line up yet:
 
-- `StatusManager._ready` connects to `unit_event_occured`, but the signal in `UnitEvents` is spelled `unit_event_occurred`.
 - `EquipmentManager` and `StatManager.add_modifier` / `remove_modifiers_from_source` still use the older "modifier" API (`item.modifiers`, `stat.add_modifier`, `stat.modifiers`). `Equipment` now holds `statuses`, and `Stat` uses `add_boost` / `boosts`.
 - `LevelingComponent` calls `Stat._add_stat_point()` and reads `max_upgrades`, and neither exists on `Stat` yet.
-- Conditional boosts are only checked when a status is first applied, not re-evaluated as conditions change.
-- `EffectContext.MAX_DEPTH` is defined but not enforced yet.
 - `Stat.is_integer` is not implemented.
-- `HasStatusCondition` doesn't use its `invert` flag yet, and it returns `true` when the status is absent.
 
 ## License
 
