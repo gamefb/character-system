@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="StatBoost" format=3 uid="uid://d2rjmlt2vkywm"]
+
+[ext_resource type="Script" uid="uid://7ynfkuib1474" path="res://src/core/conditions/condition.gd" id="1_iwm4f"]
+[ext_resource type="Script" uid="uid://2pkqg62muic" path="res://src/starter_kit/conditions/has_status_condition.gd" id="2_sqf0u"]
+[ext_resource type="Script" uid="uid://bq6xye84vqx8u" path="res://src/core/statuses/boost/stat_boost.gd" id="2_yiwpl"]
+
+[sub_resource type="Resource" id="Resource_u1bj4"]
+script = ExtResource("2_sqf0u")
+subject = 1
+status_name = &"wet"
+metadata/_custom_type_script = "uid://2pkqg62muic"
+
+[resource]
+script = ExtResource("2_yiwpl")
+stat_name = &"walk_speed"
+value = 2.0
+boost_name = &"Little Boost"
+conditions = Array[ExtResource("1_iwm4f")]([SubResource("Resource_u1bj4")])
+metadata/_custom_type_script = "uid://bq6xye84vqx8u"

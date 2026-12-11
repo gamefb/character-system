@@ -61,8 +61,17 @@ func add_to_stacks(incoming: int):
 			stacks += incoming
 	_update_scale()
 
+## Takes a delta time and checks to see if the [Status] associated
+## is still active while also adjusting stacks and applying [Effect]
+## that are in [member on_tick_effects]
 func active(delta: float) -> bool:
 	_timer -= delta
+	# Check if boost conditions are still met
+	for boost in status.boosts:
+		if Condition.all_pass(boost.conditions, ctx):
+			boost.grant(ctx)
+		else:
+			boost.revoke()
 	if _timer <= 0.0:
 		stacks -= 1
 		_update_scale()
@@ -78,7 +87,7 @@ func _update_scale() -> void:
 
 # Events get their own function rather than broadcasting
 # with an id to avoid every effect listening to every 
-func on_unit_event(event_type: UnitEvents.EventType,ctx: EffectContext):
+func on_unit_event(event_type: UnitEvents.EventType, ctx: EffectContext):
 	for event_effect in status.effects:
 		if event_effect.event == event_type:
 			event_effect.effect.apply(ctx)

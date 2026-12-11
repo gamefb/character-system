@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Status" format=3 uid="uid://1bic0567kudp"]
+
+[ext_resource type="Script" uid="uid://c0uappmscsyyj" path="res://src/core/statuses/boost/boost.gd" id="1_cjvpw"]
+[ext_resource type="Script" uid="uid://d2rbrsk2vp1m1" path="res://src/core/statuses/effects/event_effect.gd" id="2_my11g"]
+[ext_resource type="Resource" uid="uid://epqab3w4n4cw" path="res://src/starter_kit/boosts/walk_speed_boost.tres" id="2_q676a"]
+[ext_resource type="Script" uid="uid://bs5dd4venvyrd" path="res://src/core/statuses/effects/effect.gd" id="3_q676a"]
+[ext_resource type="Script" uid="uid://dgpljqbq2ygp5" path="res://src/core/statuses/status.gd" id="4_begla"]
+
+[resource]
+script = ExtResource("4_begla")
+status_name = &"haste"
+display_name = "Haste"
+duration = 5.0
+max_stacks = 5
+boosts = Array[ExtResource("1_cjvpw")]([ExtResource("2_q676a")])
+metadata/_custom_type_script = "uid://dgpljqbq2ygp5"

@@ -11,7 +11,7 @@ signal status_stacks_updated(status: StatusTracker)
 var active_statuses: Dictionary[StringName, StatusTracker]
 
 func _ready() -> void:
-	unit_events.unit_event_occured.connect(_on_unit_event)
+	unit_events.unit_event_occurred.connect(_on_unit_event)
 
 func apply_status(status: Status, ctx: EffectContext, stacks: int = 1) -> void:
 	var tracker: StatusTracker
@@ -36,16 +36,22 @@ func apply_status(status: Status, ctx: EffectContext, stacks: int = 1) -> void:
 		tracker.apply_status()
 		status_applied.emit(tracker)
 
+func remove_status(status_name: StringName) -> void:
+	var tracker := active_statuses.status_name
+	tracker.end_status()
+	active_statuses.erase(status_name)
+	status_removed.emit(tracker)
+
 func _process(delta: float) -> void:
 	# Count down statuses that are timed
 	for status_name in active_statuses.keys():
 		var tracker := active_statuses[status_name]
 		if not tracker.active(delta):
-			tracker.end_status()
-			active_statuses.erase(status_name)
-			status_removed.emit(tracker)
+			remove_status(status_name)
 
 func _on_unit_event(event_type: UnitEvents.EventType, ctx: EffectContext):
+	if ctx.depth() >= ctx.MAX_DEPTH:
+		return
 	for tracker in active_statuses.values():
 		var t: StatusTracker = tracker
 		t.on_unit_event(event_type, ctx)

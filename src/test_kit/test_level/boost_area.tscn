@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cr1dan3dr5tjg"]
+
+[ext_resource type="Script" uid="uid://cx3acd4nssd77" path="res://src/test_kit/test_level/boost_area.gd" id="1_ey454"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hqemq"]
+size = Vector3(5, 1, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l6fi6"]
+albedo_color = Color(0, 0.25, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0wth5"]
+material = SubResource("StandardMaterial3D_l6fi6")
+size = Vector3(5, 0.1, 5)
+
+[node name="BoostArea" type="Area3D" unique_id=171959423]
+script = ExtResource("1_ey454")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1765883385]
+shape = SubResource("BoxShape3D_hqemq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1787391595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 0)
+mesh = SubResource("BoxMesh_0wth5")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

@@ -10,7 +10,7 @@ var _stat: Stat
 var scaled_value: float:
 	get: return value * scale
 
-func grant(ctx: EffectContext) -> void:
+func _grant(ctx: EffectContext) -> void:
 	if not is_instance_valid(ctx.target):
 		return
 	var stats := ctx.target.get(&"stat_manager") as StatManager
@@ -20,7 +20,7 @@ func grant(ctx: EffectContext) -> void:
 	if _stat:
 		_stat.add_boost(self)
 
-func revoke() -> void:
+func _revoke() -> void:
 	if _stat:
 		_stat.remove_boost(self)
 		_stat = null

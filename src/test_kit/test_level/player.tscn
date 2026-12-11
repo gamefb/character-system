@@ -3,8 +3,9 @@
 [ext_resource type="Script" uid="uid://b5c8brf50kuqu" path="res://src/test_kit/test_level/test_player.gd" id="1_3im7q"]
 [ext_resource type="Resource" uid="uid://wig6hocjogbe" path="res://src/test_kit/test_level/status_haste.tres" id="2_om28m"]
 [ext_resource type="Script" uid="uid://ceupr6i48s8to" path="res://src/core/stats/stat_manager.gd" id="2_pymhu"]
-[ext_resource type="Resource" uid="uid://dkosov2h52xwa" path="res://src/test_kit/test_level/test_player_stats.tres" id="3_3ad5o"]
+[ext_resource type="Resource" uid="uid://dkosov2h52xwa" path="res://src/starter_kit/stats/test_player_stats.tres" id="3_3ad5o"]
 [ext_resource type="Script" uid="uid://c5joo1roaiaon" path="res://src/core/statuses/status_manager.gd" id="5_om28m"]
+[ext_resource type="Script" uid="uid://wvrmd3xn4f68" path="res://src/core/conditions/unit_events.gd" id="6_m1lpr"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_77o4o"]
 
@@ -27,8 +28,12 @@ script = ExtResource("2_pymhu")
 stat_preset = ExtResource("3_3ad5o")
 metadata/_custom_type_script = "uid://ceupr6i48s8to"
 
-[node name="StatusManager" type="Node" parent="." unique_id=793144219 node_paths=PackedStringArray("stat_manager", "status_manager")]
+[node name="StatusManager" type="Node" parent="." unique_id=793144219 node_paths=PackedStringArray("stat_manager", "unit_events")]
 script = ExtResource("5_om28m")
 stat_manager = NodePath("../StatManager")
-status_manager = NodePath(".")
+unit_events = NodePath("../UnitEvents")
 metadata/_custom_type_script = "uid://c5joo1roaiaon"
+
+[node name="UnitEvents" type="Node" parent="." unique_id=1733549454]
+script = ExtResource("6_m1lpr")
+metadata/_custom_type_script = "uid://wvrmd3xn4f68"

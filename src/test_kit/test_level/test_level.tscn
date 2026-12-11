@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bxehupbnel04q" path="res://src/test_kit/test_level/player.tscn" id="1_5ecbi"]
 [ext_resource type="Script" uid="uid://cg2i67el6vd5" path="res://src/test_kit/test_level/label.gd" id="2_u1pa3"]
 [ext_resource type="Resource" uid="uid://ctckt3ys3e01p" path="res://src/test_kit/test_level/status_boots_of_speed.tres" id="2_xabb1"]
+[ext_resource type="PackedScene" uid="uid://cr1dan3dr5tjg" path="res://src/test_kit/test_level/boost_area.tscn" id="4_o4g0c"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_cwby3"]
 size = Vector2(30, 30)
@@ -37,3 +38,6 @@ offset_right = 40.0
 offset_bottom = 23.0
 script = ExtResource("2_u1pa3")
 player = NodePath("../Player")
+
+[node name="BoostArea" parent="." unique_id=171959423 instance=ExtResource("4_o4g0c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9739532, 0.6465645, -6.298697)

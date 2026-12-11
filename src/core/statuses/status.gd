@@ -23,8 +23,6 @@ enum StackType {
 @export var duration: float = 10
 
 @export_group("Stacking Behavior")
-## Can be used to limit how many stacks can be applied to a unit.
-@export var max_stacks: int = 1
 ## How will new stacks be applied to a [Status] that is already on a unit.
 @export var stack_type: StackType = StackType.ADDITIVE
 ## If a [Status] is applied to a unit with a higher priority
