@@ -37,7 +37,7 @@ func apply_status(status: Status, ctx: EffectContext, stacks: int = 1) -> void:
 		status_applied.emit(tracker)
 
 func remove_status(status_name: StringName) -> void:
-	var tracker := active_statuses.status_name
+	var tracker := active_statuses[status_name]
 	tracker.end_status()
 	active_statuses.erase(status_name)
 	status_removed.emit(tracker)

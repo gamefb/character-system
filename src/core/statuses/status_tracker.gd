@@ -36,11 +36,6 @@ func _init(new_status: Status, new_ctx: EffectContext, starting_stacks: int) -> 
 	_update_scale()
 
 func apply_status():
-	for boost in boosts:
-		if Condition.all_pass(boost.conditions, ctx):
-			# FIXME: THIS ONLY DOES ON APPLY, NEED TO ALSO SHOW THAT AN APPLICATION FAILED
-			# TODO: APPLY CONDITIONAL BOOSTS AS THEY BECOME APPLICABLE
-			boost.grant(ctx)
 	Effect.apply_all(status.on_apply_effects, ctx)
 	
 func end_status():
